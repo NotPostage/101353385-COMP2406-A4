@@ -1,0 +1,29 @@
+- var page = 4
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/services.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Users
+    body
+        include partials/header
+        section#content
+            .users
+                .h-wrap
+                    h2 Users
+                    p Manage registered users and view public profiles from here.
+                .users-list
+                    ul
+                        each u in users
+                            li(class=u.privacy ? 'private-user' : '')
+                                if !u.privacy
+                                    a.user-link(href=`/users/${u._id}`)= u.username
+                                else
+                                    span.user-private= u.username
+                                    span.privacy-note Private
+                                button.rmv-btn(type='button', data-id=`${u._id}`)
+        include partials/popup
+        script(src='/js/users.js')

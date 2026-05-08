@@ -1,0 +1,67 @@
+.table-wrap{
+    overflow-x: scroll;
+    width: 100%;
+}
+
+#stats-table{
+    table-layout: fixed;
+    border-collapse: separate; /* Changed from collapse */
+    border-spacing: 0; /* Remove spacing between cells */
+    width: 100%;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    min-width: 600px;
+}
+
+#stats-table td:nth-child(1),
+#stats-table td:nth-child(5),
+#stats-table th:nth-child(1),
+#stats-table th:nth-child(5){
+    text-align: left;
+    min-width: max-content;
+    
+}
+
+#stats-table td:nth-child(2),
+#stats-table td:nth-child(3),
+#stats-table td:nth-child(4){
+    text-align: right;
+}
+
+#stats-table td:nth-child(2),
+#stats-table td:nth-child(3),
+#stats-table td:nth-child(4),
+#stats-table th:nth-child(2),
+#stats-table th:nth-child(3),
+#stats-table th:nth-child(4){
+    min-width: min-content;
+}
+
+
+#stats-table th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+    
+}
+
+#stats-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+#stats-table tr:last-child td {
+    border-bottom: none;
+}
+
+#stats-table tr:hover {
+    background: var(--base);
+}

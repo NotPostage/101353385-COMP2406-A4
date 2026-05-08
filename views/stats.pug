@@ -1,0 +1,32 @@
+- var page = 2
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/stats.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Order Page
+        
+    body
+        include partials/header
+        section#content
+            .b 
+                .table-wrap
+                    table#stats-table 
+                        tr
+                            th Service 
+                            th Total Orders
+                            th Total Revenue
+                            th Average Order
+                            th Most popular
+                        each service in services
+                            tr
+                                td= service.name || 'null'
+                                td= service.orders || 0
+                                td= service.revenue ? service.revenue.toFixed(2) : 0
+                                td= service.revenue ? (service.revenue/service.orders).toFixed(2) : 0
+                                td= service.popular || 'none'
+                                
+                                

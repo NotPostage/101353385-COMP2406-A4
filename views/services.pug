@@ -1,0 +1,31 @@
+- var page = 3
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/services.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Order Page
+        
+    body
+        include partials/header
+
+        section#content
+            form
+                input(type='text', id='service-name', placeholder='Service name')
+                input(type='number', id='min-order', placeholder='Min Order', min='0', step='0.01')
+                input(type='number', id='service-fee', placeholder='Service fee', min='0', step='0.01')
+                
+                button#add-btn.btn(type='button') Add Service
+            .services Services
+                ul
+                    each service in services
+                        li
+                            a.service(href=`/services/${service.id}`)= service.name
+                            button.rmv-btn(src='assets/remove.svg', data-id=service.id)
+                        
+                        
+        include partials/popup
+        script(src='/js/admin.js')

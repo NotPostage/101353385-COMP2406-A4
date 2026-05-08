@@ -1,0 +1,35 @@
+header
+    link(rel='stylesheet', href='/styles/header.css')
+
+    .head
+        h1 StreamLine
+        p.slogan Your one stop shop for all the latest movies
+    
+    nav.page-nav
+        ul
+            li(class=`navlink${page === 0 ? ' selected' : ''}`)
+                a(href='/') Home
+
+            if user
+                li(class=`navlink${page === 1 ? ' selected' : ''}`)
+                    a(href='/order') Order
+
+                li(class=`navlink${page === 2 ? ' selected' : ''}`)
+                    a(href='/stats') Statistics
+
+                if user.admin
+                    li(class=`navlink${page === 3 ? ' selected' : ''}`)
+                        a(href='/services') Services
+
+                    li(class=`navlink${page === 4 ? ' selected' : ''}`)
+                        a(href='/users') Users
+
+                li(class=`navlink${page === 5 ? ' selected' : ''}`)
+                    a(href=`/users/${user._id}`) Profile
+
+                li
+                    a#logout(href='/logout') Logout
+
+            else
+                li(class=`navlink${page === -1 ? ' selected' : ''}`)
+                    a(href='/login') Login

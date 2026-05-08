@@ -1,0 +1,38 @@
+- var page = 1
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/order.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        //- link(rel='stylesheet', href='styles/header.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Order Page
+    body
+        include partials/header
+        section#content
+            .a
+                select#services-menu(name='services')
+                    option(selected, hidden, disabled) Select A Streaming Service
+                
+                    each service in services
+                        option(value=service.id)= service.name
+                        
+                p#display-stats
+            .b
+                #movies
+                    nav#genre-menu(name='genres')
+                    .table-wrap
+                        table#display-movies
+                .order
+                    #order-details
+                    #sub-total
+                    #fees
+                    #total
+                    #submit
+                    #error-details
+        include partials/popup
+        script.
+            const services = !{JSON.stringify(services)};
+        script(src='/js/order.js')

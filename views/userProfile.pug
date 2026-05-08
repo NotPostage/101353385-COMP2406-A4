@@ -1,0 +1,54 @@
+- var page = 5
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/services.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Profile
+    body
+        include partials/header
+        section#content
+            .profile
+                .h-wrap
+                    h2 Profile
+                form#profile-form
+                    label Username
+                        input(type='text', id='username', value=profile.username, required)
+                    label Password
+                        input(type='password', id='password', value=profile.password, required)
+                    label Confirm Password
+                        input(type='password', id='confirm-password', value=profile.password, required)
+                    label.row
+                        | Make my account private
+                        input(type='checkbox', id='privacy', checked=profile.privacy)
+                    button#save-btn.btn(type='button') Save Changes
+            .orders
+                .h-wrap
+                    h2 Order History
+                if orders.length
+                    each order in orders
+                        - const movies = order.movies || order.order || {}
+                        .order-card
+                            h4 Order ID #{order._id}
+                            p
+                                strong Fees:
+                            ul
+                                each feeName in Object.keys(order.totals.fees || {})
+                                    li #{feeName}: $#{(order.totals.fees[feeName] || 0).toFixed(2)}
+                            p Subtotal: $#{(order.totals.subtotal || 0).toFixed(2)}
+                            p Tax: $#{(order.totals.tax || 0).toFixed(2)}
+                            p Total: $#{((order.totals.total !== undefined ? order.totals.total : ((order.totals.subtotal || 0) + (order.totals.tax || 0)))).toFixed(2)}
+                            each providerName in Object.keys(movies)
+                                if movies[providerName] && movies[providerName].length
+                                    h5= providerName
+                                    ul
+                                        each movie in movies[providerName]
+                                            li #{movie.id} - #{movie.title} (#{movie.year})
+                else
+                    
+                    .order-card No orders found for this user.
+        include partials/popup
+        script(src='/js/userProfile.js')

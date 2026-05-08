@@ -1,0 +1,11 @@
+#img {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+}
+
+#banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "101353385-comp2406-a4",
+  "version": "1.0.0",
+  "description": "A3",
+  "license": "ISC",
+  "author": "Udara Leelaratna",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "restart": "node initializeDatabase.js && node server.js"
+  },
+  "dependencies": {
+    "connect-mongo": "^6.0.0",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "install": "^0.13.0",
+    "mongodb": "^7.1.1",
+    "morgan": "^1.10.1",
+    "pug": "^3.0.4"
+  }
+}

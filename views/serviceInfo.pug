@@ -1,0 +1,45 @@
+- var page = 3
+doctype html
+html(lang='en')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='stylesheet', href='/styles/services.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Order Page
+        
+    body
+        include partials/header
+
+        section#content
+            form
+                input(type='text', id='service-name', value=`${service.name}`)
+                input(type='number', id='min-order', value=`${service.minOrder}`, min='0')
+                input(type='number', id='service-fee', value=`${service.serviceFee}`, min='0')
+                button#add-btn.btn(type='button') Save Changes                        
+                        
+            select#genre-menu(name="genres")
+                option(selected) All
+                
+                each genre in Object.keys(service.genres )
+                    option= genre
+            .table-wrap
+                table#display-movies
+            form#add-movie
+                input(type='text', id='movie-title', placeholder='Title')
+                input(type='number', id='movie-year', placeholder='Year', min='0')
+                input(type='text', id='movie-desc', placeholder='Description')
+                input(type='number', id='movie-price', placeholder='Price', min='0', step='0.01')
+                select#movie-genre
+                    option(selected, hidden, disabled) Select A Genre
+                    each genre in Object.keys(service.genres)
+                        option(value=`${genre}`)= genre
+                button#add-movie-btn.btn(type='button') Add Movie
+            .a
+                input(type='text', id='genre-input', placeholder='New Genre')
+                button#add-genre-btn.btn(type='button') Add Genre
+        include partials/popup
+        script.
+            const service = !{JSON.stringify(service)}
+        script(src='/js/serviceInfo.js')

@@ -1,0 +1,36 @@
+- var page = -1
+doctype html
+html
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        link(rel='stylesheet', href='/styles/login.css')
+        link(rel='stylesheet', href='/styles/root.css')
+        link(rel='icon', type='image/x-icon', href='/assets/icon.png')
+        title StreamLine - Login
+    body
+        include partials/header
+        .h-wrap
+            h2 Register
+
+        if error
+            p(style="color:red") #{error}
+
+        form(method="POST", action="/register")
+            div
+                label Username:
+                input(type="text", name="username", required)
+
+            div
+                label Password:
+                input(type="password", name="password", required)
+
+            .row 
+                label Private Account:
+                input(type="checkbox", name="privacy")
+
+            button(type="submit") Register
+
+        p
+            | Already have an account?
+        a(href="/login") Login
